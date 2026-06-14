@@ -15,7 +15,8 @@ function Registration() {
         designation: "",
         cellNo: "",
         companySTNo: "",
-        vatRegNo: ""
+        vatRegNo: "",
+        email:""
     });
 
     const handleChange = (e) => {
@@ -83,6 +84,11 @@ function Registration() {
             return;
         }
 
+         if (formData.email.trim() === "") {
+            alert("Email is required");
+            return;
+        }
+
        try {
     const response = await axios.post(
         "http://localhost:8080/api/register",
@@ -108,7 +114,8 @@ function Registration() {
             designation: "",
             cellNo: "",
             companySTNo: "",
-            vatRegNo: ""
+            vatRegNo: "",
+            email:""
         });
     };
 
@@ -247,6 +254,15 @@ function Registration() {
                     type="text"
                     name="vatRegNo"
                     value={formData.vatRegNo}
+                    onChange={handleChange}
+                />
+            </div>
+            <div>
+                <label>Email</label>
+                <input
+                    type="text"
+                    name="email"
+                    value={formData.email}
                     onChange={handleChange}
                 />
             </div>

@@ -56,4 +56,12 @@ public class Registration {
 
     @NotBlank(message = "VAT Reg No is required")
     private String vatRegNo;
+
+    private String email;
+    private String username;
+    private String password;
+
+    // public String getEmail() {
+    // return email;
+
 }
