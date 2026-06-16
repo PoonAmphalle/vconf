@@ -15,7 +15,7 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())   // allow POST requests
             .cors(cors -> {})              // enable CORS handling
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/**").permitAll()  // 🔥 IMPORTANT FIX
+                .requestMatchers("/api/**", "/vehicle/**").permitAll()
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form.disable())  // stop /login redirect
